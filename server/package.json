@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
   },
   "keywords": [],
   "author": "",
@@ -22,7 +24,11 @@
     "temporal-polyfill": "^1.0.9"
   },
   "devDependencies": {
-    "@prisma/prisma7": "^7.10.1",
+    "prisma": "^7.10.1",
     "@types/node": "^26.6.12"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }
