@@ -1,9 +1,12 @@
 node_modules/
 .env
+.env.*
+!.env.example
 *.log
 dist/
 
-/generated/prisma
+server/generated/prisma
+# server/generated/prisma
 
 .agents
 .claude
