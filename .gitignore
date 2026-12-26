@@ -1,5 +1,11 @@
-.env
 node_modules/
+.env
 *.log
 dist/
-.DS_Store
+
+/generated/prisma
+
+.agents
+.claude
+.windsurf
+skills-lock.json
