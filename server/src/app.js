@@ -2,12 +2,12 @@ import express from 'express';
 import prisma from './config/db.js';
 import applicationRouter from './routes/application.routes.js';
 import userRouter from './routes/user.routes.js';
+import { errorMiddleware } from './middleware/error.middleware.js';
 
 const app = express();
 app.use(express.json());
-
 app.use('/applications', applicationRouter);
-app.use('/user', userRouter);
+app.use('/users', userRouter);
 
 app.get('/', (req, res) => {
   res.json({
@@ -24,5 +24,5 @@ app.get('/test-db', async (req, res) => {
     res.status(500).json({ error: 'Database connection failed' });
   }
 });
-
+app.use(errorMiddleware);
 export default app;
