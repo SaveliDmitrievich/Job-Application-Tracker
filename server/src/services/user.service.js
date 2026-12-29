@@ -5,3 +5,7 @@ export function createUser(userData) {
     data: userData,
   });
 }
+
+export function findUserByEmail(userEmail) {
+  return prisma.user.findUnique({ where: { email: userEmail } });
+}
