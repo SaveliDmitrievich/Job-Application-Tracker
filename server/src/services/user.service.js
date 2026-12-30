@@ -9,3 +9,7 @@ export function createUser(userData) {
 export function findUserByEmail(userEmail) {
   return prisma.user.findUnique({ where: { email: userEmail } });
 }
+
+export function findUserById(userId) {
+  return prisma.user.findFirst({ where: { id: userId } });
+}

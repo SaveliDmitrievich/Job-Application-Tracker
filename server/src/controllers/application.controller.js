@@ -2,8 +2,25 @@ import AppError from '../errors/AppError.js';
 import * as applicationService from '../services/application.service.js';
 
 export async function getApplications(req, res) {
+  const { stage, role, company, search, sortBy, sortOrder, page, limit } =
+    req.validateQuery;
+
+  const filters = {
+    ...(stage && { stage }),
+    ...(role && { role }),
+    ...(company && { company }),
+    ...(search && { search }),
+    sortBy,
+    sortOrder,
+    page,
+    limit,
+  };
+
   const userId = req.user.id;
-  const applications = await applicationService.getApplications(userId);
+  const applications = await applicationService.getApplications(
+    userId,
+    filters,
+  );
   res.json(applications);
 }
 

@@ -9,5 +9,6 @@ const userRouter = Router();
 userRouter.post('/', validateBody(userSchema), userController.createUser);
 userRouter.post('/login', validateBody(loginSchema), userController.loginUser);
 userRouter.post('/logout', authMiddleware, userController.logoutUser);
+userRouter.get('/me', authMiddleware, userController.getCurrentUser);
 
 export default userRouter;
