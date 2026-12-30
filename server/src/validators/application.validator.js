@@ -34,6 +34,6 @@ export const getApplicationsFiltersSchema = z.strictObject({
     .number()
     .int()
     .positive()
-    .refine((value) => [1, 2, 3, 25, 50, 100].includes(value))
+    .refine((value) => [25, 50, 100].includes(value))
     .default(25),
 });
