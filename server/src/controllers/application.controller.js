@@ -1,6 +1,13 @@
 import AppError from '../errors/AppError.js';
 import * as applicationService from '../services/application.service.js';
 
+export async function getApplicationStats(req, res) {
+  const userId = req.user.id;
+  const applicationStats = await applicationService.getApplicationStats(userId);
+
+  res.json(applicationStats);
+}
+
 export async function getApplications(req, res) {
   const { stage, role, company, search, sortBy, sortOrder, page, limit } =
     req.validateQuery;
@@ -63,7 +70,7 @@ export async function updateApplication(req, res) {
     applicationData,
   );
 
-  res.status(200).json(application);
+  res.json(application);
 }
 
 export async function deleteApplication(req, res) {
@@ -75,5 +82,5 @@ export async function deleteApplication(req, res) {
     applicationId,
   );
 
-  res.status(200).json(application);
+  res.json(application);
 }

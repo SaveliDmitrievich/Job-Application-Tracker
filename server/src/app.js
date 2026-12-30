@@ -1,12 +1,18 @@
 import express from 'express';
-import prisma from './config/db.js';
 import applicationRouter from './routes/application.routes.js';
 import userRouter from './routes/user.routes.js';
 import { errorMiddleware } from './middleware/error.middleware.js';
 import cookieParser from 'cookie-parser';
 import { authMiddleware } from './middleware/auth.middleware.js';
+import cors from 'cors';
 
 const app = express();
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 
@@ -19,14 +25,5 @@ app.get('/', (req, res) => {
   });
 });
 
-app.get('/test-db', async (req, res) => {
-  try {
-    const users = await prisma.user.findMany();
-    res.json(users);
-  } catch (err) {
-    console.error(err.message);
-    res.status(500).json({ error: 'Database connection failed' });
-  }
-});
 app.use(errorMiddleware);
 export default app;

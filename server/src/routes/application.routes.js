@@ -14,13 +14,13 @@ applicationRouter.get(
   applicationController.getApplications,
 );
 
-applicationRouter.get('/:id', applicationController.getApplicationById);
-
 applicationRouter.post(
   '/',
   validateBody(applicationSchemas.createApplicationSchema),
   applicationController.createApplication,
 );
+applicationRouter.get('/stats', applicationController.getApplicationStats);
+applicationRouter.get('/:id', applicationController.getApplicationById);
 
 applicationRouter.patch(
   '/:id',
@@ -29,5 +29,4 @@ applicationRouter.patch(
 );
 
 applicationRouter.delete('/:id', applicationController.deleteApplication);
-
 export default applicationRouter;

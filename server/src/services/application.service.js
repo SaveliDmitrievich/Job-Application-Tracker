@@ -1,5 +1,17 @@
 import prisma from '../config/db.js';
 
+export function getApplicationStats(userId) {
+  return prisma.application.groupBy({
+    by: ['stage'],
+    where: {
+      userId,
+    },
+    _count: {
+      _all: true,
+    },
+  });
+}
+
 export function getApplications(userId, filters) {
   const { search, sortBy, sortOrder, page, limit, ...newFilters } = filters;
 
