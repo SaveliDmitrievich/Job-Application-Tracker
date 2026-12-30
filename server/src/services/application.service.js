@@ -1,8 +1,29 @@
 import prisma from '../config/db.js';
 
-export function getApplications(userId) {
+export function getApplications(userId, filters) {
+  const { search, sortBy, sortOrder, page, limit, ...newFilters } = filters;
+
   return prisma.application.findMany({
-    where: { userId },
+    where: {
+      userId,
+      ...newFilters,
+      ...(search && {
+        OR: [
+          { company: { contains: search, mode: 'insensitive' } },
+          { role: { contains: search, mode: 'insensitive' } },
+        ],
+      }),
+    },
+    orderBy: [
+      {
+        [sortBy]: sortOrder,
+      },
+      {
+        id: 'asc',
+      },
+    ],
+    skip: (page - 1) * limit,
+    take: limit,
   });
 }
 
